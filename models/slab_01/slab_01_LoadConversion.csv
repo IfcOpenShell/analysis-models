@@ -1,0 +1,2 @@
+result,case,ifc_FX,ifc_FY,ifc_FZ,ifc_MX,ifc_MY,ifc_MZ,received_FX,received_FY,received_FZ,received_MX,received_MY,received_MZ,difference_FX,difference_FY,difference_FZ,difference_MX,difference_MY,difference_MZ,relative_force,relative_moment
+LoadConversion,Dead,0.0,0.0,-229.554,-344.331,573.885,0.0,0.0,0.0,-229.554,-344.331,573.885,0.0,0.0,0.0,0.0,9.66338121e-13,-7.95807864e-13,0.0,0.0,9.35247889e-16

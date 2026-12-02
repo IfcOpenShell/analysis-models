@@ -1,0 +1,2 @@
+result,case,applied_FX,applied_FY,applied_FZ,applied_MX,applied_MY,applied_MZ,reaction_FX,reaction_FY,reaction_FZ,reaction_MX,reaction_MY,reaction_MZ,residual_FX,residual_FY,residual_FZ,residual_MX,residual_MY,residual_MZ,relative_force,relative_moment
+SolutionEquilibrium,Dead,0.0,0.0,-229.554,-344.331,573.885,0.0,0.0,0.0,229.554,344.331,-573.885,0.0,0.0,0.0,-2.05236006e-09,2.1282176e-09,8.16237389e-09,0.0,8.94064168e-12,6.3019404e-12

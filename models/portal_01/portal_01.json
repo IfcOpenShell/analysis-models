@@ -1,14 +1,90 @@
 {
-    "ifcName": "IfcStructuralAnalysisModel|216",
-    "name": "Structural Analysis #1",
-    "id": "0VYesmxUHFNez26MoJx5F3",
-    "elements": [
+    "model": {
+        "id": 216,
+        "type": "IfcStructuralAnalysisModel",
+        "GlobalId": "0VYesmxUHFNez26MoJx5F3",
+        "OwnerHistory": "IfcOwnerHistory|209",
+        "Name": "Structural Analysis #1",
+        "Description": null,
+        "ObjectType": "NOTDEFINED",
+        "PredefinedType": "NOTDEFINED",
+        "OrientationOf2DPlane": "IfcAxis2Placement3D|219",
+        "LoadedBy": [
+            "Dead"
+        ],
+        "HasResults": [
+            null
+        ],
+        "SharedPlacement": "IfcLocalPlacement|220",
+        "ref_id": "IfcStructuralAnalysisModel|216",
+        "origin": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "orientation": [
+            [
+                1.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                1.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                1.0
+            ]
+        ]
+    },
+    "load_cases": [
         {
-            "ifcName": "IfcStructuralCurveMember|228",
-            "name": "Curve Member #1",
-            "id": "3eXlZ8csrAvfIIXVwC_gVP",
-            "geometryType": "line",
-            "predefinedType": "RIGID_JOINED_MEMBER",
+            "id": 2792,
+            "type": "IfcStructuralLoadCase",
+            "GlobalId": "1BmlCHfjr87wY01F33YDaJ",
+            "OwnerHistory": "IfcOwnerHistory|209",
+            "Name": "Dead",
+            "Description": null,
+            "ObjectType": null,
+            "PredefinedType": "LOAD_CASE",
+            "ActionType": "PERMANENT_G",
+            "ActionSource": "DEAD_LOAD_G",
+            "Coefficient": 1.0,
+            "Purpose": null,
+            "SelfWeightCoefficients": [
+                0.0,
+                0.0,
+                -1.0
+            ],
+            "ifc_totals": [
+                0.0,
+                0.0,
+                -1084.9759266817096,
+                0.0,
+                104157.68896144413,
+                0.0
+            ]
+        }
+    ],
+    "load_combinations": [],
+    "members": [
+        {
+            "id": 228,
+            "type": "IfcStructuralCurveMember",
+            "GlobalId": "3eXlZ8csrAvfIIXVwC_gVP",
+            "OwnerHistory": "IfcOwnerHistory|209",
+            "Name": "Curve Member #1",
+            "Description": null,
+            "ObjectType": "RIGID_JOINED_MEMBER",
+            "ObjectPlacement": null,
+            "Representation": "IfcProductDefinitionShape|255",
+            "PredefinedType": "RIGID_JOINED_MEMBER",
+            "Axis": "IfcDirection|230",
+            "ref_id": "IfcStructuralCurveMember|228",
+            "geometry_type": "Edge",
             "geometry": [
                 [
                     0.0,
@@ -20,6 +96,11 @@
                     0.0,
                     120.0
                 ]
+            ],
+            "origin": [
+                0.0,
+                0.0,
+                0.0
             ],
             "orientation": [
                 [
@@ -35,17 +116,18 @@
                 [
                     1.0,
                     0.0,
-                    -0.0
+                    0.0
                 ]
             ],
             "material": "IfcMaterial|353",
             "profile": "IfcIShapeProfileDef|419",
+            "material_set": "IfcMaterialProfileSet|340",
+            "products": [],
             "connections": [
                 {
-                    "ifcName": "IfcRelConnectsStructuralMember|258",
-                    "id": "2Z9w70JuDEUx6TnggLE2wU",
-                    "relatingElement": "IfcStructuralCurveMember|228",
-                    "relatedConnection": "IfcStructuralPointConnection|236",
+                    "ref_id": "IfcRelConnectsStructuralMember|258",
+                    "related_connection": "IfcStructuralPointConnection|236",
+                    "relating_member": "IfcStructuralCurveMember|228",
                     "orientation": [
                         [
                             0.0,
@@ -60,17 +142,24 @@
                         [
                             1.0,
                             0.0,
-                            -0.0
+                            0.0
                         ]
                     ],
-                    "appliedCondition": null,
+                    "geometry_type": "Vertex",
+                    "appliedCondition": {
+                        "dx": true,
+                        "dy": true,
+                        "dz": true,
+                        "drx": true,
+                        "dry": true,
+                        "drz": true
+                    },
                     "eccentricity": null
                 },
                 {
-                    "ifcName": "IfcRelConnectsStructuralMember|260",
-                    "id": "1GClK7cwT80xzpZuaAlGXp",
-                    "relatingElement": "IfcStructuralCurveMember|228",
-                    "relatedConnection": "IfcStructuralPointConnection|247",
+                    "ref_id": "IfcRelConnectsStructuralMember|260",
+                    "related_connection": "IfcStructuralPointConnection|247",
+                    "relating_member": "IfcStructuralCurveMember|228",
                     "orientation": [
                         [
                             0.0,
@@ -85,20 +174,48 @@
                         [
                             1.0,
                             0.0,
-                            -0.0
+                            0.0
                         ]
                     ],
-                    "appliedCondition": null,
+                    "geometry_type": "Vertex",
+                    "appliedCondition": {
+                        "dx": true,
+                        "dy": true,
+                        "dz": true,
+                        "drx": true,
+                        "dry": true,
+                        "drz": true
+                    },
                     "eccentricity": null
                 }
-            ]
+            ],
+            "loads": {
+                "actions": [],
+                "loadGroups": [],
+                "loadsLC": {
+                    "FZ": [
+                        -2.5115183488002537
+                    ]
+                },
+                "loadsCOMB": {
+                    "FZ": null
+                }
+            }
         },
         {
-            "ifcName": "IfcStructuralCurveMember|263",
-            "name": "Curve Member #2",
-            "id": "3jULd7ui93JOXl5trkpgTT",
-            "geometryType": "line",
-            "predefinedType": "RIGID_JOINED_MEMBER",
+            "id": 263,
+            "type": "IfcStructuralCurveMember",
+            "GlobalId": "3jULd7ui93JOXl5trkpgTT",
+            "OwnerHistory": "IfcOwnerHistory|209",
+            "Name": "Curve Member #2",
+            "Description": null,
+            "ObjectType": "RIGID_JOINED_MEMBER",
+            "ObjectPlacement": null,
+            "Representation": "IfcProductDefinitionShape|288",
+            "PredefinedType": "RIGID_JOINED_MEMBER",
+            "Axis": "IfcDirection|265",
+            "ref_id": "IfcStructuralCurveMember|263",
+            "geometry_type": "Edge",
             "geometry": [
                 [
                     192.0,
@@ -110,6 +227,11 @@
                     0.0,
                     120.0
                 ]
+            ],
+            "origin": [
+                192.0,
+                0.0,
+                0.0
             ],
             "orientation": [
                 [
@@ -125,17 +247,18 @@
                 [
                     1.0,
                     0.0,
-                    -0.0
+                    0.0
                 ]
             ],
             "material": "IfcMaterial|353",
             "profile": "IfcIShapeProfileDef|419",
+            "material_set": "IfcMaterialProfileSet|340",
+            "products": [],
             "connections": [
                 {
-                    "ifcName": "IfcRelConnectsStructuralMember|291",
-                    "id": "0r1xJykBf1OOYUn7dRt3DM",
-                    "relatingElement": "IfcStructuralCurveMember|263",
-                    "relatedConnection": "IfcStructuralPointConnection|271",
+                    "ref_id": "IfcRelConnectsStructuralMember|291",
+                    "related_connection": "IfcStructuralPointConnection|271",
+                    "relating_member": "IfcStructuralCurveMember|263",
                     "orientation": [
                         [
                             0.0,
@@ -150,17 +273,24 @@
                         [
                             1.0,
                             0.0,
-                            -0.0
+                            0.0
                         ]
                     ],
-                    "appliedCondition": null,
+                    "geometry_type": "Vertex",
+                    "appliedCondition": {
+                        "dx": true,
+                        "dy": true,
+                        "dz": true,
+                        "drx": true,
+                        "dry": true,
+                        "drz": true
+                    },
                     "eccentricity": null
                 },
                 {
-                    "ifcName": "IfcRelConnectsStructuralMember|293",
-                    "id": "1$D3QsVBj2kf4iUp5hUEu2",
-                    "relatingElement": "IfcStructuralCurveMember|263",
-                    "relatedConnection": "IfcStructuralPointConnection|280",
+                    "ref_id": "IfcRelConnectsStructuralMember|293",
+                    "related_connection": "IfcStructuralPointConnection|280",
+                    "relating_member": "IfcStructuralCurveMember|263",
                     "orientation": [
                         [
                             0.0,
@@ -175,20 +305,48 @@
                         [
                             1.0,
                             0.0,
-                            -0.0
+                            0.0
                         ]
                     ],
-                    "appliedCondition": null,
+                    "geometry_type": "Vertex",
+                    "appliedCondition": {
+                        "dx": true,
+                        "dy": true,
+                        "dz": true,
+                        "drx": true,
+                        "dry": true,
+                        "drz": true
+                    },
                     "eccentricity": null
                 }
-            ]
+            ],
+            "loads": {
+                "actions": [],
+                "loadGroups": [],
+                "loadsLC": {
+                    "FZ": [
+                        -2.5115183488002537
+                    ]
+                },
+                "loadsCOMB": {
+                    "FZ": null
+                }
+            }
         },
         {
-            "ifcName": "IfcStructuralCurveMember|296",
-            "name": "Curve Member #3",
-            "id": "25vEW7EzrBTvz5cbNWzhP$",
-            "geometryType": "line",
-            "predefinedType": "RIGID_JOINED_MEMBER",
+            "id": 296,
+            "type": "IfcStructuralCurveMember",
+            "GlobalId": "25vEW7EzrBTvz5cbNWzhP$",
+            "OwnerHistory": "IfcOwnerHistory|209",
+            "Name": "Curve Member #3",
+            "Description": null,
+            "ObjectType": "RIGID_JOINED_MEMBER",
+            "ObjectPlacement": null,
+            "Representation": "IfcProductDefinitionShape|304",
+            "PredefinedType": "RIGID_JOINED_MEMBER",
+            "Axis": "IfcDirection|298",
+            "ref_id": "IfcStructuralCurveMember|296",
+            "geometry_type": "Edge",
             "geometry": [
                 [
                     0.0,
@@ -200,6 +358,11 @@
                     0.0,
                     120.0
                 ]
+            ],
+            "origin": [
+                0.0,
+                0.0,
+                120.0
             ],
             "orientation": [
                 [
@@ -220,12 +383,13 @@
             ],
             "material": "IfcMaterial|353",
             "profile": "IfcIShapeProfileDef|419",
+            "material_set": "IfcMaterialProfileSet|340",
+            "products": [],
             "connections": [
                 {
-                    "ifcName": "IfcRelConnectsStructuralMember|307",
-                    "id": "3ZUyJTZMHEev9njAeNDQUT",
-                    "relatingElement": "IfcStructuralCurveMember|296",
-                    "relatedConnection": "IfcStructuralPointConnection|247",
+                    "ref_id": "IfcRelConnectsStructuralMember|307",
+                    "related_connection": "IfcStructuralPointConnection|247",
+                    "relating_member": "IfcStructuralCurveMember|296",
                     "orientation": [
                         [
                             1.0,
@@ -243,14 +407,21 @@
                             1.0
                         ]
                     ],
-                    "appliedCondition": null,
+                    "geometry_type": "Vertex",
+                    "appliedCondition": {
+                        "dx": true,
+                        "dy": true,
+                        "dz": true,
+                        "drx": true,
+                        "dry": true,
+                        "drz": true
+                    },
                     "eccentricity": null
                 },
                 {
-                    "ifcName": "IfcRelConnectsStructuralMember|309",
-                    "id": "3Y3WZZzV16XQ$1wEZLWjJX",
-                    "relatingElement": "IfcStructuralCurveMember|296",
-                    "relatedConnection": "IfcStructuralPointConnection|280",
+                    "ref_id": "IfcRelConnectsStructuralMember|309",
+                    "related_connection": "IfcStructuralPointConnection|280",
+                    "relating_member": "IfcStructuralCurveMember|296",
                     "orientation": [
                         [
                             1.0,
@@ -268,19 +439,53 @@
                             1.0
                         ]
                     ],
-                    "appliedCondition": null,
+                    "geometry_type": "Vertex",
+                    "appliedCondition": {
+                        "dx": true,
+                        "dy": true,
+                        "dz": true,
+                        "drx": true,
+                        "dry": true,
+                        "drz": true
+                    },
                     "eccentricity": null
                 }
-            ]
+            ],
+            "loads": {
+                "actions": [],
+                "loadGroups": [],
+                "loadsLC": {
+                    "FZ": [
+                        -2.5115183488002537
+                    ]
+                },
+                "loadsCOMB": {
+                    "FZ": null
+                }
+            }
         }
     ],
     "connections": [
         {
-            "ifcName": "IfcStructuralPointConnection|236",
-            "name": "Point Connection #1",
-            "id": "3539fAVu96i8mFr0cgUqeI",
-            "geometryType": "point",
+            "id": 236,
+            "type": "IfcStructuralPointConnection",
+            "GlobalId": "3539fAVu96i8mFr0cgUqeI",
+            "OwnerHistory": "IfcOwnerHistory|209",
+            "Name": "Point Connection #1",
+            "Description": null,
+            "ObjectType": null,
+            "ObjectPlacement": null,
+            "Representation": "IfcProductDefinitionShape|235",
+            "AppliedCondition": "IfcBoundaryNodeCondition|242",
+            "ConditionCoordinateSystem": null,
+            "ref_id": "IfcStructuralPointConnection|236",
+            "geometry_type": "Vertex",
             "geometry": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "origin": [
                 0.0,
                 0.0,
                 0.0
@@ -310,16 +515,28 @@
                 "dry": true,
                 "drz": true
             },
-            "relatedElements": [
-                "IfcRelConnectsStructuralMember|258"
-            ]
+            "loads": null
         },
         {
-            "ifcName": "IfcStructuralPointConnection|247",
-            "name": "Point Connection #2",
-            "id": "2mc6ibF258HPIpTmqg6DSl",
-            "geometryType": "point",
+            "id": 247,
+            "type": "IfcStructuralPointConnection",
+            "GlobalId": "2mc6ibF258HPIpTmqg6DSl",
+            "OwnerHistory": "IfcOwnerHistory|209",
+            "Name": "Point Connection #2",
+            "Description": null,
+            "ObjectType": null,
+            "ObjectPlacement": null,
+            "Representation": "IfcProductDefinitionShape|246",
+            "AppliedCondition": null,
+            "ConditionCoordinateSystem": null,
+            "ref_id": "IfcStructuralPointConnection|247",
+            "geometry_type": "Vertex",
             "geometry": [
+                0.0,
+                0.0,
+                120.0
+            ],
+            "origin": [
                 0.0,
                 0.0,
                 120.0
@@ -342,17 +559,28 @@
                 ]
             ],
             "appliedCondition": null,
-            "relatedElements": [
-                "IfcRelConnectsStructuralMember|260",
-                "IfcRelConnectsStructuralMember|307"
-            ]
+            "loads": null
         },
         {
-            "ifcName": "IfcStructuralPointConnection|271",
-            "name": "Point Connection #3",
-            "id": "1dqi3aUQP3yeww5muaF15h",
-            "geometryType": "point",
+            "id": 271,
+            "type": "IfcStructuralPointConnection",
+            "GlobalId": "1dqi3aUQP3yeww5muaF15h",
+            "OwnerHistory": "IfcOwnerHistory|209",
+            "Name": "Point Connection #3",
+            "Description": null,
+            "ObjectType": null,
+            "ObjectPlacement": null,
+            "Representation": "IfcProductDefinitionShape|270",
+            "AppliedCondition": "IfcBoundaryNodeCondition|275",
+            "ConditionCoordinateSystem": null,
+            "ref_id": "IfcStructuralPointConnection|271",
+            "geometry_type": "Vertex",
             "geometry": [
+                192.0,
+                0.0,
+                0.0
+            ],
+            "origin": [
                 192.0,
                 0.0,
                 0.0
@@ -382,16 +610,28 @@
                 "dry": true,
                 "drz": true
             },
-            "relatedElements": [
-                "IfcRelConnectsStructuralMember|291"
-            ]
+            "loads": null
         },
         {
-            "ifcName": "IfcStructuralPointConnection|280",
-            "name": "Point Connection #4",
-            "id": "0IHrRf6abAZwDys7n7fbS2",
-            "geometryType": "point",
+            "id": 280,
+            "type": "IfcStructuralPointConnection",
+            "GlobalId": "0IHrRf6abAZwDys7n7fbS2",
+            "OwnerHistory": "IfcOwnerHistory|209",
+            "Name": "Point Connection #4",
+            "Description": null,
+            "ObjectType": null,
+            "ObjectPlacement": null,
+            "Representation": "IfcProductDefinitionShape|279",
+            "AppliedCondition": null,
+            "ConditionCoordinateSystem": null,
+            "ref_id": "IfcStructuralPointConnection|280",
+            "geometry_type": "Vertex",
             "geometry": [
+                192.0,
+                0.0,
+                120.0
+            ],
+            "origin": [
                 192.0,
                 0.0,
                 120.0
@@ -414,59 +654,85 @@
                 ]
             ],
             "appliedCondition": null,
-            "relatedElements": [
-                "IfcRelConnectsStructuralMember|293",
-                "IfcRelConnectsStructuralMember|309"
-            ]
+            "loads": null
         }
     ],
     "db": {
-        "materials": [
-            {
-                "ifcName": "IfcMaterial|353",
-                "name": "ASTM A36",
-                "category": "Steel",
-                "mechProps": {
-                    "youngModulus": 29000000.0,
-                    "shearModulus": 11200000.0
+        "materials": {
+            "IfcMaterial|353": {
+                "id": 353,
+                "type": "IfcMaterial",
+                "Name": "ASTM A36",
+                "Description": null,
+                "Category": "Steel",
+                "ref_id": "IfcMaterial|353",
+                "properties": {
+                    "MassDensity": 0.284011391108717,
+                    "YoungModulus": 29000000.0,
+                    "ShearModulus": 11200000.0,
+                    "PoissonRatio": 0.2946428571428572
                 },
-                "commonProps": {
-                    "massDensity": 0.284011391108717
-                },
-                "relatedElements": [
+                "psets": [
+                    "Pset_MaterialCommon",
+                    "Pset_MaterialMechanical"
+                ],
+                "related_members": [
                     "IfcStructuralCurveMember|228",
                     "IfcStructuralCurveMember|263",
                     "IfcStructuralCurveMember|296"
                 ]
             }
-        ],
-        "profiles": [
-            {
-                "ifcName": "IfcIShapeProfileDef|419",
-                "profileName": "W10X30",
-                "profileType": "AREA",
-                "profileShape": "iSymmetrical",
-                "mechProps": {
-                    "massPerLength": 2.5,
-                    "crossSectionArea": 8.84,
-                    "momentOfInertiaY": 170.0,
-                    "momentOfInertiaZ": 16.7,
-                    "torsionalConstantX": 0.622
+        },
+        "profiles": {
+            "IfcIShapeProfileDef|419": {
+                "id": 419,
+                "type": "IfcIShapeProfileDef",
+                "ProfileType": "AREA",
+                "ProfileName": "W10X30",
+                "Position": null,
+                "OverallWidth": 5.81,
+                "OverallDepth": 10.5,
+                "WebThickness": 0.3,
+                "FlangeThickness": 0.51,
+                "FilletRadius": 0.125,
+                "FlangeEdgeRadius": null,
+                "FlangeSlope": null,
+                "ref_id": "IfcIShapeProfileDef|419",
+                "properties": {
+                    "MassPerLength": 2.5,
+                    "CrossSectionArea": 8.84,
+                    "MomentOfInertiaY": 170.0,
+                    "MomentOfInertiaZ": 16.7,
+                    "TorsionalConstantX": 0.622
                 },
-                "commonProps": {
-                    "flangeThickness": 0.51,
-                    "webThickness": 0.3,
-                    "overallDepth": 10.5,
-                    "overallWidth": 5.81,
-                    "filletRadius": 0.125
-                },
-                "relatedElements": [
+                "psets": [
+                    "Pset_ProfileMechanical"
+                ],
+                "related_members": [
                     "IfcStructuralCurveMember|228",
                     "IfcStructuralCurveMember|263",
                     "IfcStructuralCurveMember|296"
                 ]
             }
-        ]
-    },
-    "warnings": []
+        },
+        "material_sets": {
+            "IfcMaterialProfileSet|340": {
+                "id": 340,
+                "type": "IfcMaterialProfileSet",
+                "Name": null,
+                "Description": null,
+                "MaterialProfiles": [
+                    "IfcMaterialProfile|342"
+                ],
+                "CompositeProfile": null,
+                "ref_id": "IfcMaterialProfileSet|340",
+                "properties": null,
+                "related_members": [
+                    "IfcStructuralCurveMember|228",
+                    "IfcStructuralCurveMember|263",
+                    "IfcStructuralCurveMember|296"
+                ]
+            }
+        }
+    }
 }
