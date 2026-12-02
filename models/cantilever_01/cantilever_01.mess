@@ -12,8 +12,8 @@ Ouverture en écriture du fichier ./vola.1
                              révision spack-local - branche 'v17.4.22'                              
                                    Copyright EDF R&D 1991 - 2026                                    
                                                                                                     
-                              Exécution du : Wed Dec  2 14:06:53 2026                               
-                                  Nom de la machine : 621ae7cca7e1                                  
+                              Exécution du : Wed Dec  2 16:39:22 2026                               
+                                  Nom de la machine : 3d88c5506047                                  
                                         Architecture : 64bit                                        
                                     Type de processeur : x86_64                                     
        Système d'exploitation : Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.36       
@@ -74,14 +74,14 @@ Nom de la base                          :  ELEMBASE
 
 Relecture des catalogues des éléments faite.
 
-Fin de lecture (durée  0.084961  s.) 
+Fin de lecture (durée  0.095651  s.) 
 
-                      Mémoire limite pour l'allocation dynamique : 6867.82 Mo                       
-                         ajouté à l'initialisation du processus : 646.65 Mo                         
-                               Limite cible du processus : 7514.47 Mo                               
+                      Mémoire limite pour l'allocation dynamique : 6866.85 Mo                       
+                         ajouté à l'initialisation du processus : 647.84 Mo                         
+                               Limite cible du processus : 7514.69 Mo                               
                          Taille limite des fichiers d'échange : 2048.00 Go                          
-# Mémoire (Mo) :   646.65 /   638.87 /   207.82 /   183.73 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0001   user+syst:        0.01s (syst:        0.28s, elaps:        0.33s)
+# Mémoire (Mo) :   647.84 /   640.05 /   207.82 /   183.73 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0001   user+syst:        0.04s (syst:        0.28s, elaps:        0.35s)
 # ----------------------------------------------------------------------------------------------
 
 .. _stg1_txt38
@@ -101,15 +101,15 @@ Nom MED du maillage : Model_104_v0.1
 ------------ MAILLAGE 00000001 - IMPRESSIONS NIVEAU  1 ------------
 
 
-NOMBRE DE NOEUDS                          32
+NOMBRE DE NOEUDS                          33
 
-NOMBRE DE MAILLES                         32
-                              POI1                    1
-                              SEG2                   31
+NOMBRE DE MAILLES                         34
+                              POI1                    2
+                              SEG2                   32
 
-NOMBRE DE GROUPES DE NOEUDS                2
+NOMBRE DE GROUPES DE NOEUDS                4
 
-NOMBRE DE GROUPES DE MAILLES               4
+NOMBRE DE GROUPES DE MAILLES               6
 
 --------------------------------------------------------------------------------
 
@@ -128,9 +128,32 @@ Vérification du maillage.
 
 
  ╔================================================================================================╗
+ ║ <A> <MODELISA8_14>                                                                             ║
+ ║                                                                                                ║
+ ║ La maille POI1 2 est incluse dans une autre.                                                   ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚================================================================================================╝
+
+
+ ╔================================================================================================╗
  ║ <A> <MODELISA8_15>                                                                             ║
  ║                                                                                                ║
- ║ La maille 32 possède des noeuds confondus géométriquement.                                     ║
+ ║ La maille 33 possède des noeuds confondus géométriquement.                                     ║
+ ║     Rapport entre le plus petit côté et le plus grand = 0.000000, type de maille : SEG2        ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚================================================================================================╝
+
+
+ ╔================================================================================================╗
+ ║ <A> <MODELISA8_15>                                                                             ║
+ ║                                                                                                ║
+ ║ La maille 34 possède des noeuds confondus géométriquement.                                     ║
  ║     Rapport entre le plus petit côté et le plus grand = 0.000000, type de maille : SEG2        ║
  ║                                                                                                ║
  ║                                                                                                ║
@@ -155,7 +178,7 @@ Vérification du maillage.
  ╚================================================================================================╝
 
 # Résultat commande #0002 (LIRE_MAILLAGE): mesh ('<00000001>') de type <Mesh>
-# Mémoire (Mo) :   646.65 /   640.59 /   207.82 /   183.73 (VmPeak / VmSize / Optimum / Minimum)
+# Mémoire (Mo) :   647.84 /   640.77 /   207.82 /   183.73 (VmPeak / VmSize / Optimum / Minimum)
 # Fin commande #0002   user+syst:        0.01s (syst:        0.00s, elaps:        0.02s)
 # ----------------------------------------------------------------------------------------------
 
@@ -168,7 +191,7 @@ model = AFFE_MODELE(AFFE=(_F(MODELISATION='3D',
                           _F(GROUP_MA='CM_133',
                              MODELISATION='POU_D_E',
                              PHENOMENE='MECANIQUE'),
-                          _F(GROUP_MA='PC_148_0D',
+                          _F(GROUP_MA=('PC_148_0D', 'PC_175_0D'),
                              MODELISATION='DIS_TR',
                              PHENOMENE='MECANIQUE')),
                     DISTRIBUTION=_F(METHODE='SOUS_DOMAINE',
@@ -180,14 +203,14 @@ model = AFFE_MODELE(AFFE=(_F(MODELISATION='3D',
                     VERI_NORM_IFS='OUI',
                     VERI_PLAN='OUI')
 
-Sur les 32 mailles du maillage 00000001, on a demandé l'affectation de 32, on a pu en affecter 32.
+Sur les 34 mailles du maillage 00000001, on a demandé l'affectation de 34, on a pu en affecter 34.
 Modélisation     Formulation      Type maille  Élément fini     Nombre
-_                _                SEG2         MECA_ARETE2      1
-DIS_TR           _                POI1         MECA_DIS_TR_N    1
+_                _                SEG2         MECA_ARETE2      2
+DIS_TR           _                POI1         MECA_DIS_TR_N    2
 POU_D_E          _                SEG2         MECA_POU_D_E     30
 #2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
 # Résultat commande #0003 (AFFE_MODELE): model ('<00000002>') de type <Model>
-# Mémoire (Mo) :   769.32 /   769.32 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
+# Mémoire (Mo) :   769.50 /   769.50 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
 # Fin commande #0003   user+syst:        0.01s (syst:        0.00s, elaps:        0.02s)
 # ----------------------------------------------------------------------------------------------
 
@@ -203,8 +226,8 @@ mat_0 = DEFI_MATERIAU(ELAS=_F(B_ENDOGE=0.0,
                       INFO=1)
 
 # Résultat commande #0004 (DEFI_MATERIAU): mat_0 ('<00000003>') de type <Material>
-# Mémoire (Mo) :   769.32 /   769.32 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0004   user+syst:        0.03s (syst:        0.00s, elaps:        0.04s)
+# Mémoire (Mo) :   769.50 /   769.50 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0004   user+syst:        0.04s (syst:        0.00s, elaps:        0.04s)
 # ----------------------------------------------------------------------------------------------
 
 .. _stg1_txt71
@@ -216,18 +239,23 @@ material = AFFE_MATERIAU(AFFE=_F(GROUP_MA='CM_133',
                          MAILLAGE=mesh)
 
 # Résultat commande #0005 (AFFE_MATERIAU): material ('<00000004>') de type <MaterialField>
-# Mémoire (Mo) :   769.32 /   769.32 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0005   user+syst:        0.04s (syst:        0.00s, elaps:        0.04s)
+# Mémoire (Mo) :   769.50 /   769.50 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0005   user+syst:        0.03s (syst:        0.00s, elaps:        0.03s)
 # ----------------------------------------------------------------------------------------------
 
 .. _stg1_txt82
 # ----------------------------------------------------------------------------------------------
 # Commande #0006 de Model_104_v0.1_LC.comm.changed.py, ligne 82
-element = AFFE_CARA_ELEM(DISCRET=_F(CARA='K_TR_D_N',
-                                    GROUP_MA='PC_148_0D',
-                                    REPERE='LOCAL',
-                                    SYME='OUI',
-                                    VALE=(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)),
+element = AFFE_CARA_ELEM(DISCRET=(_F(CARA='K_TR_D_N',
+                                     GROUP_MA='PC_148_0D',
+                                     REPERE='LOCAL',
+                                     SYME='OUI',
+                                     VALE=(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)),
+                                  _F(CARA='K_TR_D_N',
+                                     GROUP_MA='PC_175_0D',
+                                     REPERE='LOCAL',
+                                     SYME='OUI',
+                                     VALE=(0.0, 0.0, 0.0, 0.0, 0.0, 0.0))),
                          INFO=1,
                          MODELE=model,
                          ORIENTATION=(_F(CARA='VECT_Y',
@@ -235,6 +263,9 @@ element = AFFE_CARA_ELEM(DISCRET=_F(CARA='K_TR_D_N',
                                          VALE=(0.0, 1.0, 0.0)),
                                       _F(CARA='VECT_X_Y',
                                          GROUP_MA='PC_148_0D',
+                                         VALE=(1.0, 0.0, 0.0, 0.0, 1.0, 0.0)),
+                                      _F(CARA='VECT_X_Y',
+                                         GROUP_MA='PC_175_0D',
                                          VALE=(1.0, 0.0, 0.0, 0.0, 1.0, 0.0))),
                          POUTRE=_F(CARA=('HY', 'HZ'),
                                    GROUP_MA='CM_133',
@@ -245,13 +276,13 @@ element = AFFE_CARA_ELEM(DISCRET=_F(CARA='K_TR_D_N',
 
      LE MODELE 00000002 CONTIENT : 
                                        30 ELEMENT(S) POUTRE          
-                                        1 ELEMENT(S) DISCRET         
+                                        2 ELEMENT(S) DISCRET         
 
  ╔================================================================================================╗
  ║ <A> <MODELISA_95>                                                                              ║
  ║                                                                                                ║
  ║ AFFE_CARA_ELEM / ORIENTATION                                                                   ║
- ║   Il y a 1 maille(s) de type SEG2 dont la longueur est considérée comme nulle car              ║
+ ║   Il y a 2 maille(s) de type SEG2 dont la longueur est considérée comme nulle car              ║
  ║   inférieure à -1.000000 donnée par le mot clef PRECISION.                                     ║
  ║                                                                                                ║
  ║                                                                                                ║
@@ -264,13 +295,13 @@ element = AFFE_CARA_ELEM(DISCRET=_F(CARA='K_TR_D_N',
 <ElementaryCharacteristics>
 # Dépend de :
 # - model ('<00000002>') de type <Model>
-# Mémoire (Mo) :   769.32 /   769.32 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0006   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# Mémoire (Mo) :   769.50 /   769.50 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0006   user+syst:        0.01s (syst:        0.00s, elaps:        0.02s)
 # ----------------------------------------------------------------------------------------------
 
-.. _stg1_txt117
+.. _stg1_txt128
 # ----------------------------------------------------------------------------------------------
-# Commande #0007 de Model_104_v0.1_LC.comm.changed.py, ligne 117
+# Commande #0007 de Model_104_v0.1_LC.comm.changed.py, ligne 128
 connection = AFFE_CHAR_MECA(DOUBLE_LAGRANGE='OUI',
                             INFO=1,
                             LIAISON_DDL=(_F(COEF_IMPO=0.0,
@@ -320,42 +351,66 @@ connection = AFFE_CHAR_MECA(DOUBLE_LAGRANGE='OUI',
                                          _F(COEF_IMPO=0.0,
                                             COEF_MULT=(0.0, 0.0, 1.0, -0.0, -0.0, -1.0),
                                             DDL=('DRX', 'DRY', 'DRZ', 'DRX', 'DRY', 'DRZ'),
-                                            GROUP_NO=('CM_133_0DC_PC_148', 'CM_133_0DC_PC_148', 'CM_133_0DC_PC_148', 'PC_148', 'PC_148', 'PC_148'))),
+                                            GROUP_NO=('CM_133_0DC_PC_148', 'CM_133_0DC_PC_148', 'CM_133_0DC_PC_148', 'PC_148', 'PC_148', 'PC_148')),
+                                         _F(COEF_IMPO=0.0,
+                                            COEF_MULT=(1.0, 0.0, 0.0, -1.0, -0.0, -0.0),
+                                            DDL=('DX', 'DY', 'DZ', 'DX', 'DY', 'DZ'),
+                                            GROUP_NO=('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175')),
+                                         _F(COEF_IMPO=0.0,
+                                            COEF_MULT=(0.0, 1.0, 0.0, -0.0, -1.0, -0.0),
+                                            DDL=('DX', 'DY', 'DZ', 'DX', 'DY', 'DZ'),
+                                            GROUP_NO=('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175')),
+                                         _F(COEF_IMPO=0.0,
+                                            COEF_MULT=(0.0, 0.0, 1.0, -0.0, -0.0, -1.0),
+                                            DDL=('DX', 'DY', 'DZ', 'DX', 'DY', 'DZ'),
+                                            GROUP_NO=('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175')),
+                                         _F(COEF_IMPO=0.0,
+                                            COEF_MULT=(1.0, 0.0, 0.0, -1.0, -0.0, -0.0),
+                                            DDL=('DRX', 'DRY', 'DRZ', 'DRX', 'DRY', 'DRZ'),
+                                            GROUP_NO=('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175')),
+                                         _F(COEF_IMPO=0.0,
+                                            COEF_MULT=(0.0, 1.0, 0.0, -0.0, -1.0, -0.0),
+                                            DDL=('DRX', 'DRY', 'DRZ', 'DRX', 'DRY', 'DRZ'),
+                                            GROUP_NO=('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175')),
+                                         _F(COEF_IMPO=0.0,
+                                            COEF_MULT=(0.0, 0.0, 1.0, -0.0, -0.0, -1.0),
+                                            DDL=('DRX', 'DRY', 'DRZ', 'DRX', 'DRY', 'DRZ'),
+                                            GROUP_NO=('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175'))),
                             MODELE=model,
                             SYNTAXE='NON',
                             VERI_AFFE='OUI',
                             VERI_NORM='OUI')
 
 # Résultat commande #0007 (AFFE_CHAR_MECA): connection ('<00000006>') de type <MechanicalLoadReal>
-# Mémoire (Mo) :   769.32 /   769.32 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0007   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# Mémoire (Mo) :   769.50 /   769.50 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0007   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
 # ----------------------------------------------------------------------------------------------
 
-.. _stg1_txt196
+.. _stg1_txt243
 # ----------------------------------------------------------------------------------------------
-# Commande #0008 de Model_104_v0.1_LC.comm.changed.py, ligne 196
+# Commande #0008 de Model_104_v0.1_LC.comm.changed.py, ligne 243
 analysis_time_LC = DEFI_LIST_REEL(INFO=1,
                                   VALE=1.0)
 
 # Résultat commande #0008 (DEFI_LIST_REEL): analysis_time_LC ('<00000007>') de type <ListOfFloats>
-# Mémoire (Mo) :   769.32 /   769.32 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
+# Mémoire (Mo) :   769.50 /   769.50 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
 # Fin commande #0008   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
 # ----------------------------------------------------------------------------------------------
 
-.. _stg1_txt206
+.. _stg1_txt253
 # ----------------------------------------------------------------------------------------------
-# Commande #0009 de Model_104_v0.1_LC.comm.changed.py, ligne 206
+# Commande #0009 de Model_104_v0.1_LC.comm.changed.py, ligne 253
 FZ = DEFI_CONSTANTE(NOM_RESU='TOUTRESU',
                     VALE=-6.1214400000000015)
 
 # Résultat commande #0009 (DEFI_CONSTANTE): FZ ('<00000008>') de type <Function>
-# Mémoire (Mo) :   769.32 /   769.32 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0009   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# Mémoire (Mo) :   769.50 /   769.50 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0009   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
 # ----------------------------------------------------------------------------------------------
 
-.. _stg1_txt199
+.. _stg1_txt246
 # ----------------------------------------------------------------------------------------------
-# Commande #0010 de Model_104_v0.1_LC.comm.changed.py, ligne 199
+# Commande #0010 de Model_104_v0.1_LC.comm.changed.py, ligne 246
 load_LC = AFFE_CHAR_MECA_F(DOUBLE_LAGRANGE='OUI',
                            FORCE_POUTRE=_F(FZ=FZ,
                                            GROUP_MA='CM_133',
@@ -368,13 +423,13 @@ load_LC = AFFE_CHAR_MECA_F(DOUBLE_LAGRANGE='OUI',
 <MechanicalLoadFunction>
 # Dépend de :
 # - FZ ('<00000008>') de type <Function>
-# Mémoire (Mo) :   769.32 /   769.32 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0010   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# Mémoire (Mo) :   769.50 /   769.50 /   207.82 /   196.80 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0010   user+syst:        0.01s (syst:        0.00s, elaps:        0.00s)
 # ----------------------------------------------------------------------------------------------
 
-.. _stg1_txt214
+.. _stg1_txt261
 # ----------------------------------------------------------------------------------------------
-# Commande #0011 de Model_104_v0.1_LC.comm.changed.py, ligne 214
+# Commande #0011 de Model_104_v0.1_LC.comm.changed.py, ligne 261
 res_Bld_LC = MECA_STATIQUE(CARA_ELEM=element,
                            CHAM_MATER=material,
                            EXCIT=(_F(CHARGE=connection,
@@ -391,25 +446,25 @@ res_Bld_LC = MECA_STATIQUE(CARA_ELEM=element,
                                       RENUM='MDA',
                                       STOP_SINGULIER='OUI'))
 
-Le système linéaire à résoudre a 216 degrés de liberté:
-   - 192 sont des degrés de liberté physiques
-     (ils sont portés par 32 noeuds du maillage)
-   - 24 sont les couples de paramètres de Lagrange associés
-     aux 12 relations linéaires dualisées.
-La matrice est de taille 216 équations.
-  Elle contient 2040 termes non nuls si elle est symétrique et 3864 termes non nuls si elle n'est
+Le système linéaire à résoudre a 234 degrés de liberté:
+   - 198 sont des degrés de liberté physiques
+     (ils sont portés par 33 noeuds du maillage)
+   - 36 sont les couples de paramètres de Lagrange associés
+     aux 18 relations linéaires dualisées.
+La matrice est de taille 234 équations.
+  Elle contient 2259 termes non nuls si elle est symétrique et 4284 termes non nuls si elle n'est
 pas symétrique.
-  Soit un taux de remplissage de   8.282 %.
+  Soit un taux de remplissage de   7.824 %.
 Champ stocké <DEPL> à l'instant  1.000000000000e+00 pour le numéro d'ordre 1
 #2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
 # Résultat commande #0011 (MECA_STATIQUE): res_Bld_LC ('<0000000a>') de type <ElasticResult>
-# Mémoire (Mo) :   769.33 /   769.33 /   207.82 /   197.23 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0011   user+syst:        0.08s (syst:        0.01s, elaps:        0.11s)
+# Mémoire (Mo) :   769.51 /   769.51 /   207.82 /   197.24 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0011   user+syst:        0.08s (syst:        0.00s, elaps:        0.10s)
 # ----------------------------------------------------------------------------------------------
 
-.. _stg1_txt232
+.. _stg1_txt279
 # ----------------------------------------------------------------------------------------------
-# Commande #0013 de Model_104_v0.1_LC.comm.changed.py, ligne 232
+# Commande #0013 de Model_104_v0.1_LC.comm.changed.py, ligne 279
 res_Bld_LC = CALC_CHAMP(CONTRAINTE='EFGE_NOEU',
                         CRITERE='RELATIF',
                         FORCE=('FORC_NODA', 'REAC_NODA'),
@@ -419,20 +474,20 @@ res_Bld_LC = CALC_CHAMP(CONTRAINTE='EFGE_NOEU',
                         RESULTAT=res_Bld_LC,
                         reuse=res_Bld_LC)
 
-Le système linéaire à résoudre a 216 degrés de liberté:
-   - 192 sont des degrés de liberté physiques
-     (ils sont portés par 32 noeuds du maillage)
-   - 24 sont les couples de paramètres de Lagrange associés
-     aux 12 relations linéaires dualisées.
+Le système linéaire à résoudre a 234 degrés de liberté:
+   - 198 sont des degrés de liberté physiques
+     (ils sont portés par 33 noeuds du maillage)
+   - 36 sont les couples de paramètres de Lagrange associés
+     aux 18 relations linéaires dualisées.
 #2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.01      0.00      0.00
 # Résultat commande #0013 (CALC_CHAMP): res_Bld_LC ('<0000000a>') de type <ElasticResult>
-# Mémoire (Mo) :   769.33 /   769.33 /   207.82 /   197.24 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0013   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# Mémoire (Mo) :   769.51 /   769.51 /   207.82 /   197.25 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0013   user+syst:        0.01s (syst:        0.00s, elaps:        0.02s)
 # ----------------------------------------------------------------------------------------------
 
-.. _stg1_txt240
+.. _stg1_txt287
 # ----------------------------------------------------------------------------------------------
-# Commande #0014 de Model_104_v0.1_LC.comm.changed.py, ligne 240
+# Commande #0014 de Model_104_v0.1_LC.comm.changed.py, ligne 287
 IMPR_RESU(FICHIER_UNIQUE='NON',
           FORMAT='MED',
           INFO=1,
@@ -447,8 +502,8 @@ IMPR_RESU(FICHIER_UNIQUE='NON',
 
 Création du fichier au format MED 3.3.1.
 
-# Mémoire (Mo) :   769.83 /   769.33 /   207.82 /   197.24 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0014   user+syst:        0.01s (syst:        0.01s, elaps:        0.02s)
+# Mémoire (Mo) :   769.51 /   769.51 /   207.82 /   197.25 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0014   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
 # ----------------------------------------------------------------------------------------------
 
 .. _stg1_txt76
@@ -468,40 +523,40 @@ No database in results, objects not saved on processor #0
  ║     Les alarmes que vous avez choisies d'ignorer sont précédées de (*).                        ║
  ║     Nombre d'occurrences pour chacune des alarmes :                                            ║
  ║            MODELISA4_9          émise    1 fois                                                ║
- ║            MODELISA8_14         émise    1 fois                                                ║
- ║            MODELISA8_15         émise    1 fois                                                ║
+ ║            MODELISA8_14         émise    2 fois                                                ║
+ ║            MODELISA8_15         émise    2 fois                                                ║
  ║            MODELISA_95          émise    1 fois                                                ║
  ╚================================================================================================╝
 
 <I> <FIN> ARRET NORMAL DANS "FIN" PAR APPEL A "JEFINI".
   
- <I> <FIN> MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :                     197.24 Mo
+ <I> <FIN> MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :                     197.25 Mo
  <I> <FIN> MEMOIRE JEVEUX OPTIMALE REQUISE POUR L'EXECUTION :                     207.82 Mo
- <I> <FIN> MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS LORS DE L'EXECUTION :     778.02 Mo
+ <I> <FIN> MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS LORS DE L'EXECUTION :     778.21 Mo
   
  <I>       FERMETURE DES BASES EFFECTUEE
   
    STATISTIQUES CONCERNANT L'ALLOCATION DYNAMIQUE :
      TAILLE CUMULEE MAXIMUM            :                  208  Mo.
      TAILLE CUMULEE LIBEREE            :                    3  Mo.
-     NOMBRE TOTAL D'ALLOCATIONS        :                17354
-     NOMBRE TOTAL DE LIBERATIONS       :                16775
+     NOMBRE TOTAL D'ALLOCATIONS        :                17821
+     NOMBRE TOTAL DE LIBERATIONS       :                17238
      APPELS AU MECANISME DE LIBERATION :                    0
      TAILLE MEMOIRE CUMULEE RECUPEREE  :                    0  Mo.
      VOLUME DES LECTURES               :                    0  Mo.
      VOLUME DES ECRITURES              :                    0  Mo.
   
-   MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :     197.24 Mo
+   MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :     197.25 Mo
      - IMPOSE DE NOMBREUX ACCES DISQUE
      - RALENTIT LA VITESSE D'EXECUTION
    MEMOIRE JEVEUX OPTIMALE REQUISE POUR L'EXECUTION :     207.82 Mo
      - LIMITE LES ACCES DISQUE
      - AMELIORE LA VITESSE D'EXECUTION
-   MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS     :     778.02 Mo
+   MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS     :     778.21 Mo
      - COMPREND LA MEMOIRE CONSOMMEE PAR  JEVEUX, 
        LE SUPERVISEUR PYTHON, LES LIBRAIRIES EXTERNES
   
- <I>       FIN D'EXECUTION LE : ME-02-DECE-2026 14:06:54
+ <I>       FIN D'EXECUTION LE : ME-02-DECE-2026 16:39:22
 INFO './glob.1' deleted
 Deleting './glob.2': No such file or directory
 INFO './vola.1' deleted
@@ -510,29 +565,29 @@ Deleting './vola.2': No such file or directory
  ********************************************************************************
  * COMMAND                  :       USER :     SYSTEM :   USER+SYS :    ELAPSED *
  ********************************************************************************
- * DEBUT                    :       0.01 :       0.28 :       0.29 :       0.33 *
+ * DEBUT                    :       0.04 :       0.28 :       0.32 :       0.35 *
  * LIRE_MAILLAGE            :       0.01 :       0.00 :       0.01 :       0.02 *
  * AFFE_MODELE              :       0.01 :       0.00 :       0.01 :       0.02 *
- * DEFI_MATERIAU            :       0.03 :       0.00 :       0.03 :       0.04 *
- * AFFE_MATERIAU            :       0.04 :       0.00 :       0.04 :       0.04 *
- * AFFE_CARA_ELEM           :       0.01 :       0.00 :       0.01 :       0.01 *
- * AFFE_CHAR_MECA           :       0.00 :       0.00 :       0.00 :       0.01 *
+ * DEFI_MATERIAU            :       0.04 :       0.00 :       0.04 :       0.04 *
+ * AFFE_MATERIAU            :       0.03 :       0.00 :       0.03 :       0.03 *
+ * AFFE_CARA_ELEM           :       0.01 :       0.00 :       0.01 :       0.02 *
+ * AFFE_CHAR_MECA           :       0.01 :       0.00 :       0.01 :       0.01 *
  * DEFI_LIST_REEL           :       0.00 :       0.00 :       0.00 :       0.00 *
- * DEFI_CONSTANTE           :       0.00 :       0.00 :       0.00 :       0.00 *
- * AFFE_CHAR_MECA_F         :       0.00 :       0.00 :       0.00 :       0.00 *
- * MECA_STATIQUE            :       0.08 :       0.01 :       0.09 :       0.11 *
- * CALC_CHAMP               :       0.01 :       0.00 :       0.01 :       0.01 *
- * IMPR_RESU                :       0.01 :       0.01 :       0.02 :       0.02 *
- * FIN                      :       0.04 :       0.01 :       0.05 :       0.10 *
- *  . check syntax          :       0.01 :       0.00 :       0.01 :       0.01 *
- *  . fortran               :       0.07 :       0.30 :       0.37 :       0.50 *
- *  . cleanup               :       0.09 :       0.00 :       0.09 :       0.10 *
+ * DEFI_CONSTANTE           :       0.00 :       0.00 :       0.00 :       0.01 *
+ * AFFE_CHAR_MECA_F         :       0.01 :       0.00 :       0.01 :       0.00 *
+ * MECA_STATIQUE            :       0.08 :       0.00 :       0.08 :       0.10 *
+ * CALC_CHAMP               :       0.01 :       0.00 :       0.01 :       0.02 *
+ * IMPR_RESU                :       0.01 :       0.00 :       0.01 :       0.01 *
+ * FIN                      :       0.03 :       0.02 :       0.05 :       0.10 *
+ *  . check syntax          :       0.02 :       0.00 :       0.02 :       0.03 *
+ *  . fortran               :       0.09 :       0.30 :       0.39 :       0.51 *
+ *  . cleanup               :       0.09 :       0.00 :       0.09 :       0.09 *
  ********************************************************************************
- * TOTAL_JOB                :       0.30 :       0.32 :       0.62 :       0.79 *
+ * TOTAL_JOB                :       0.33 :       0.31 :       0.64 :       0.80 *
  ********************************************************************************
 
-# Mémoire (Mo) :   778.02 /   778.02 /   207.82 /   197.24 (VmPeak / VmSize / Optimum / Minimum)
-# Fin commande #0015   user+syst:        0.04s (syst:        0.01s, elaps:        0.10s)
+# Mémoire (Mo) :   778.21 /   778.21 /   207.82 /   197.25 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0015   user+syst:        0.03s (syst:        0.02s, elaps:        0.10s)
 # ----------------------------------------------------------------------------------------------
 End of the Code_Aster execution
 Code_Aster MPI exits normally

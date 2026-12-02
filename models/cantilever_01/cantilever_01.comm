@@ -40,7 +40,7 @@ model = AFFE_MODELE(
             MODELISATION = 'POU_D_E'
         ),
         _F(
-            GROUP_MA = ('PC_148_0D',),
+            GROUP_MA = ('PC_148_0D', 'PC_175_0D'),
             PHENOMENE = 'MECANIQUE',
             MODELISATION = 'DIS_TR'
         ),
@@ -86,6 +86,12 @@ element = AFFE_CARA_ELEM(
             VALE = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
             REPERE = 'LOCAL'
         ),
+        _F(
+            GROUP_MA = ('PC_175_0D',),
+            CARA = 'K_TR_D_N',
+            VALE = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+            REPERE = 'LOCAL'
+        ),
     ),
     ORIENTATION = (
         _F(
@@ -95,6 +101,11 @@ element = AFFE_CARA_ELEM(
         ),
         _F(
             GROUP_MA = ('PC_148_0D',),
+            CARA = 'VECT_X_Y',
+            VALE = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0)
+        ),
+        _F(
+            GROUP_MA = ('PC_175_0D',),
             CARA = 'VECT_X_Y',
             VALE = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0)
         ),
@@ -173,6 +184,42 @@ connection = AFFE_CHAR_MECA(
         ),
         _F(
             GROUP_NO = ('CM_133_0DC_PC_148', 'CM_133_0DC_PC_148', 'CM_133_0DC_PC_148', 'PC_148', 'PC_148', 'PC_148'),
+            DDL = ('DRX', 'DRY', 'DRZ', 'DRX', 'DRY', 'DRZ'),
+            COEF_MULT = (0.0, 0.0, 1.0, -0.0, -0.0, -1.0),
+            COEF_IMPO = 0.0
+        ),
+        _F(
+            GROUP_NO = ('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175'),
+            DDL = ('DX', 'DY', 'DZ', 'DX', 'DY', 'DZ'),
+            COEF_MULT = (1.0, 0.0, 0.0, -1.0, -0.0, -0.0),
+            COEF_IMPO = 0.0
+        ),
+        _F(
+            GROUP_NO = ('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175'),
+            DDL = ('DX', 'DY', 'DZ', 'DX', 'DY', 'DZ'),
+            COEF_MULT = (0.0, 1.0, 0.0, -0.0, -1.0, -0.0),
+            COEF_IMPO = 0.0
+        ),
+        _F(
+            GROUP_NO = ('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175'),
+            DDL = ('DX', 'DY', 'DZ', 'DX', 'DY', 'DZ'),
+            COEF_MULT = (0.0, 0.0, 1.0, -0.0, -0.0, -1.0),
+            COEF_IMPO = 0.0
+        ),
+        _F(
+            GROUP_NO = ('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175'),
+            DDL = ('DRX', 'DRY', 'DRZ', 'DRX', 'DRY', 'DRZ'),
+            COEF_MULT = (1.0, 0.0, 0.0, -1.0, -0.0, -0.0),
+            COEF_IMPO = 0.0
+        ),
+        _F(
+            GROUP_NO = ('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175'),
+            DDL = ('DRX', 'DRY', 'DRZ', 'DRX', 'DRY', 'DRZ'),
+            COEF_MULT = (0.0, 1.0, 0.0, -0.0, -1.0, -0.0),
+            COEF_IMPO = 0.0
+        ),
+        _F(
+            GROUP_NO = ('CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'CM_133_0DC_PC_175', 'PC_175', 'PC_175', 'PC_175'),
             DDL = ('DRX', 'DRY', 'DRZ', 'DRX', 'DRY', 'DRZ'),
             COEF_MULT = (0.0, 0.0, 1.0, -0.0, -0.0, -1.0),
             COEF_IMPO = 0.0

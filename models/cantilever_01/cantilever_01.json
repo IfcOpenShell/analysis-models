@@ -6,8 +6,8 @@
         "OwnerHistory": null,
         "Name": "My Model",
         "Description": null,
-        "ObjectType": null,
-        "PredefinedType": null,
+        "ObjectType": "LOADING_3D",
+        "PredefinedType": "LOADING_3D",
         "OrientationOf2DPlane": null,
         "LoadedBy": [
             "Dead"
@@ -120,11 +120,57 @@
             "material": "IfcMaterial|95",
             "profile": "IfcRectangleProfileDef|102",
             "material_set": "IfcMaterialProfileSet|149",
-            "products": [],
+            "products": [
+                {
+                    "id": 157,
+                    "type": "IfcBeam",
+                    "GlobalId": "3MpdJ$gTX7ROdxjoeRox57",
+                    "OwnerHistory": "IfcOwnerHistory|22",
+                    "Name": "My Beam",
+                    "Description": null,
+                    "ObjectType": null,
+                    "ObjectPlacement": "IfcLocalPlacement|155",
+                    "Representation": "IfcProductDefinitionShape|156",
+                    "Tag": null,
+                    "PredefinedType": "BEAM"
+                }
+            ],
             "connections": [
                 {
                     "ref_id": "IfcRelConnectsStructuralMember|151",
                     "related_connection": "IfcStructuralPointConnection|148",
+                    "relating_member": "IfcStructuralCurveMember|133",
+                    "orientation": [
+                        [
+                            1.0,
+                            0.0,
+                            0.0
+                        ],
+                        [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        [
+                            0.0,
+                            0.0,
+                            1.0
+                        ]
+                    ],
+                    "geometry_type": "Vertex",
+                    "appliedCondition": {
+                        "dx": true,
+                        "dy": true,
+                        "dz": true,
+                        "drx": true,
+                        "dry": true,
+                        "drz": true
+                    },
+                    "eccentricity": null
+                },
+                {
+                    "ref_id": "IfcRelConnectsStructuralMember|176",
+                    "related_connection": "IfcStructuralPointConnection|175",
                     "relating_member": "IfcStructuralCurveMember|133",
                     "orientation": [
                         [
@@ -219,6 +265,50 @@
                 "dry": true,
                 "drz": true
             },
+            "loads": null
+        },
+        {
+            "id": 175,
+            "type": "IfcStructuralPointConnection",
+            "GlobalId": "29cnnMBlv8WwQvngig1veP",
+            "OwnerHistory": "IfcOwnerHistory|22",
+            "Name": "Free end",
+            "Description": null,
+            "ObjectType": null,
+            "ObjectPlacement": "IfcLocalPlacement|174",
+            "Representation": "IfcProductDefinitionShape|173",
+            "AppliedCondition": null,
+            "ConditionCoordinateSystem": null,
+            "ref_id": "IfcStructuralPointConnection|175",
+            "geometry_type": "Vertex",
+            "geometry": [
+                3.0,
+                0.0,
+                0.0
+            ],
+            "origin": [
+                3.0,
+                0.0,
+                0.0
+            ],
+            "orientation": [
+                [
+                    1.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    1.0
+                ]
+            ],
+            "appliedCondition": null,
             "loads": null
         }
     ],
