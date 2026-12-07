@@ -58,3 +58,30 @@ Every model is solved under its `Dead` load case, the self-weight of its members
 ### `structure_01`
 !['geometry and mesh'](models/structure_01/geometry&mesh.png)
 !['result'](models/structure_01/result.png)
+
+---
+
+### IFC files without a model
+
+`ifcFiles/` also holds three ETABS exports. They have no `models/` folder and no reference results. They are in SI units (mm, N, MPa, Mg).
+
+#### `beam_01`
+A single concrete beam on two point supports, with one point load (ETABS 2015).
+
+#### `building_01`
+A frame of 28 concrete and 4 steel members with 9 concrete and 4 masonry surface members (ETABS 17.0.1). The `Masonry` material's moduli and density are not in the declared units (#3).
+
+#### `building_02`
+A concrete building of 640 curve and 664 surface members (ETABS 17.0.1; materials C25, C30 and C40).
+
+- **Supports.** All 51 supports are point connections: 49 fixed and 2 pinned. 28 are under columns. 23 are at the corners of ground-floor walls, 21 of them on a single wall. There are no line supports, so each wall foot is held only at its corners. The deflection near those points keeps growing as the mesh is refined: it does not converge.
+- **Connections that join nothing.** Of the 1,623 point connections, 287 hold nothing and join at most one member.
+- **Load cases.**
+  - `Dead` has no loads: it is self-weight only, 66.97 MN at g = 9.81 m/s².
+  - `Live` has 232 loads, 30.02 MN.
+  - `Extra_dead` has 711 loads, 60.29 MN: 231 surface loads and 480 line loads of 11 and 12.8 kN/m.
+  - `EQX`, `EQY` and `WIND` are empty.
+- **Load groups.**
+  - `Extra_dead` is `VARIABLE_Q` with source `COMPLETION_G1`, though it is superimposed dead load.
+  - The combination `DL+LL-EQY+3EQX` has an EQX factor of 0.3, not 3.
+  - The combinations give no factors on `Dead`, `Live` and `Extra_dead`.
