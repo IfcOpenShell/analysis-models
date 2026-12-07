@@ -69,7 +69,7 @@ Every model is solved under its `Dead` load case, the self-weight of its members
 A single concrete beam on two point supports, with one point load (ETABS 2015).
 
 #### `building_01`
-A frame of 28 concrete and 4 steel members with 9 concrete and 4 masonry surface members (ETABS 17.0.1). The `Masonry` material's moduli and density are not in the declared units (#3).
+A frame of 28 concrete and 4 steel members with 9 concrete and 4 masonry surface members (ETABS 17.0.1). The `Masonry` material's moduli were 1000 times and its density 100 times too large as exported, and are corrected to the declared units (#3).
 
 #### `building_02`
 A concrete building of 640 curve and 664 surface members (ETABS 17.0.1; materials C25, C30 and C40).
