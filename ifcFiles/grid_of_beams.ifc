@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');
-FILE_NAME('grid_of_beams.ifc','2020-08-17T16:49:21',(),(),'IfcOpenShell 0.6.0b0','IfcOpenShell 0.6.0b0','');
+FILE_NAME('grid_of_beams.ifc','2020-08-17T16:49:21',(''),(''),'IfcOpenShell 0.6.0b0','IfcOpenShell 0.6.0b0','');
 FILE_SCHEMA(('IFC4'));
 ENDSEC;
 DATA;

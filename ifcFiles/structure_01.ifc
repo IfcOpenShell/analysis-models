@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');
-FILE_NAME('structure_01.ifc','2020-10-14T02:06:48',(),(),'IfcOpenShell 0.6.0b0','IfcOpenShell 0.6.0b0','');
+FILE_NAME('structure_01.ifc','2020-10-14T02:06:48',(''),(''),'IfcOpenShell 0.6.0b0','IfcOpenShell 0.6.0b0','');
 FILE_SCHEMA(('IFC4'));
 ENDSEC;
 DATA;
