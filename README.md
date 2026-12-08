@@ -83,5 +83,4 @@ A concrete building of 640 curve and 664 surface members (ETABS 17.0.1; material
   - `EQX`, `EQY` and `WIND` are empty.
 - **Load groups.**
   - `Extra_dead` is `VARIABLE_Q` with source `COMPLETION_G1`, though it is superimposed dead load.
-  - The combination `DL+LL-EQY+3EQX` has an EQX factor of 0.3, not 3.
   - The combinations give no factors on `Dead`, `Live` and `Extra_dead`.
