@@ -59,6 +59,17 @@ Every model is solved under its `Dead` load case, the self-weight of its members
 !['geometry and mesh'](models/structure_01/geometry&mesh.png)
 !['result'](models/structure_01/result.png)
 
+### `building_02_connected`
+`building_02` with its members joined where they meet, so that it can be analysed. It keeps every GUID of `building_02.ifc`. Its `models/` folder is work in progress.
+
+- **Connections.** 2,515 curve connections join members along the edges they share. There are 1,051 point connections, and each of them joins at least one member.
+- **A closed gap.** A girder end lay 1.4857 mm from the members it meets. The 138 points at y = 7,178.9857 mm are moved to y = 7,177.5 mm.
+- **Secondary beams.** 130 secondary-beam ends were hinged to a point connection that joined nothing else. Each is now joined rigidly to its beam and to the girder it lands on.
+- **Actions.** The 943 linear and planar actions have the predefined type `CONST`, which the schema requires.
+- **Loads.** The load cases, load groups and combinations are those of `building_02`: `Dead` 66.97 MN, `Live` 30.02 MN and `Extra_dead` 60.29 MN.
+
+The file validates with IfcOpenShell's validator, express rules included. ifc2ca, as in [IfcOpenShell#10389](https://github.com/IfcOpenShell/IfcOpenShell/pull/10389), and Code_Aster 17.4.22 solve it at a mesh size of 1,500 mm. In each load case the reactions balance the applied load to 3.6e-9 of it. The largest displacements are 15.83 mm under `Dead`, 25.16 mm under `Live` and 15.69 mm under `Extra_dead`.
+
 ---
 
 ### IFC files without a model
