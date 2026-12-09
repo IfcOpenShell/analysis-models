@@ -44,6 +44,8 @@ Every model is solved under its `Dead` load case, the self-weight of its members
 !['result'](models/cantilever_01/result.png)
 
 ### `portal_01`
+The file's modulus and shear modulus units were a derived unit of the psi alone, which IFC does not allow, and its planar force unit went through a rounded square inch. They are now built from the pound-force and the inch ([#5](https://github.com/IfcOpenShell/analysis-models/pull/5)); the moduli change by about 1e-9 of their value, and the model has no planar actions.
+
 !['geometry and mesh'](models/portal_01/geometry&mesh.png)
 !['result'](models/portal_01/result.png)
 
@@ -69,13 +71,13 @@ Every model is solved under its `Dead` load case, the self-weight of its members
 A single concrete beam on two point supports, with one point load (ETABS 2015).
 
 #### `building_01`
-A frame of 28 concrete and 4 steel members with 9 concrete and 4 masonry surface members (ETABS 17.0.1). The `Masonry` material's moduli were 1000 times and its density 100 times too large as exported, and are corrected to the declared units (#3).
+A frame of 28 concrete and 4 steel members with 9 concrete and 4 masonry surface members (ETABS 17.0.1). The `Masonry` material's moduli were 1000 times and its density 100 times too large as exported, and are corrected to the declared units ([#3](https://github.com/IfcOpenShell/analysis-models/issues/3)).
 
 #### `building_02`
-A concrete building of 640 curve and 664 surface members (ETABS 17.0.1; materials C25, C30 and C40).
+A concrete building of 640 curve and 664 surface members (ETABS 17.0.1; materials C25, C30 and C40). As exported, its 480 line and 463 surface actions had no predefined type and are now `CONST`; 57 more point connections, which held nothing and joined no member, are removed; and the combination `DL+LL-EQY+0.3EQX` was named `DL+LL-EQY+3EQX` ([#5](https://github.com/IfcOpenShell/analysis-models/pull/5)).
 
 - **Supports.** All 51 supports are point connections: 49 fixed and 2 pinned. 28 are under columns. 23 are at the corners of ground-floor walls, 21 of them on a single wall. There are no line supports, so each wall foot is held only at its corners. The deflection near those points keeps growing as the mesh is refined: it does not converge.
-- **Connections that join nothing.** Of the 1,623 point connections, 287 hold nothing and join at most one member.
+- **Connections that join nothing.** Of the 1,566 point connections, 230 hold nothing and join at most one member.
 - **Load cases.**
   - `Dead` has no loads: it is self-weight only, 66.97 MN at g = 9.81 m/s².
   - `Live` has 232 loads, 30.02 MN.
