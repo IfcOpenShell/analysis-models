@@ -60,15 +60,14 @@ Every model is solved under its `Dead` load case, the self-weight of its members
 !['result'](models/structure_01/result.png)
 
 ### `building_02_connected`
-`building_02` with its members joined where they meet, so that it can be analysed. It keeps every GUID of `building_02.ifc`. Its `models/` folder is work in progress.
+`building_02` with its members joined where they meet, so that it can be analysed. Apart from the connections and relations below, it keeps every GUID of `building_02.ifc`. Its `models/` folder is work in progress.
 
-- **Connections.** 2,515 curve connections join members along the edges they share. There are 1,051 point connections, and each of them joins at least one member.
-- **A closed gap.** A girder end lay 1.4857 mm from the members it meets. The 138 points at y = 7,178.9857 mm are moved to y = 7,177.5 mm.
-- **Secondary beams.** 130 secondary-beam ends were hinged to a point connection that joined nothing else. Each is now joined rigidly to its beam and to the girder it lands on.
-- **Actions.** The 943 linear and planar actions have the predefined type `CONST`, which the schema requires.
-- **Loads.** The load cases, load groups and combinations are those of `building_02`: `Dead` 66.97 MN, `Live` 30.02 MN and `Extra_dead` 60.29 MN.
+- **Connections.** 2,515 curve connections join members along the edges they share. They take the place of 515 of the 1,566 point connections of `building_02`: 2,265 of its relations are removed and 5,516 added. Each of the 1,051 point connections left joins at least one member.
+- **Supports.** The 23 point supports at the corners of ground-floor walls are replaced by 13 line supports along the wall feet, fixed in translation and in rotation about the connection's x axis. The 28 point supports under columns are kept.
+- **Secondary beams.** 130 secondary-beam ends were hinged to a point connection that joined one or two surface members (93) or nothing else (37). Each is now joined rigidly to its beam and to the girder it lands on.
+- **Loads.** The members, actions, load cases, load groups and combinations are those of `building_02`: `Dead` 66.97 MN, `Live` 30.02 MN and `Extra_dead` 60.29 MN.
 
-The file validates with IfcOpenShell's validator, express rules included. ifc2ca, as in [IfcOpenShell#10389](https://github.com/IfcOpenShell/IfcOpenShell/pull/10389), and Code_Aster 17.4.22 solve it at a mesh size of 1,500 mm. In each load case the reactions balance the applied load to 3.6e-9 of it. The largest displacements are 15.83 mm under `Dead`, 25.16 mm under `Live` and 15.69 mm under `Extra_dead`.
+The file validates with IfcOpenShell's validator, express rules included. ifc2ca as in IfcOpenShell v0.9.0 (6e2c0e018), SALOME 9.13.0 and Code_Aster 17.4.22 solve it at a mesh size of 1,500 mm. In each load case the reactions balance the applied load to 2.4e-9 of it in force and 2.2e-8 in moment. The largest displacements are 15.83 mm under `Dead`, 25.16 mm under `Live` and 15.69 mm under `Extra_dead`.
 
 ---
 
