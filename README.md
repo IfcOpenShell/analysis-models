@@ -65,10 +65,23 @@ The file's modulus and shear modulus units were a derived unit of the psi alone,
 
 ### IFC files without a model
 
-`ifcFiles/` also holds three ETABS exports. They have no `models/` folder and no reference results. They are in SI units (mm, N, MPa, Mg).
+`ifcFiles/` also holds three ETABS exports, in SI units (mm, N, MPa, Mg). They have no `models/` folder. Only `beam_01` has reference values, from closed-form expressions.
 
 #### `beam_01`
 A single concrete beam on two point supports, with one point load (ETABS 2015).
+
+- **Model.** One curve member, 4,000 mm along X, with a 300 x 300 mm section. Concrete: E = 30,000 MPa, G = 12,500 MPa, 2,500 kg/m³. Both point connections are rigid in all six directions, so the beam is fixed at both ends.
+- **Reference values for `Dead`** ([#7](https://github.com/IfcOpenShell/analysis-models/issues/7)). `Dead` holds one point action of 20,000 N in -Z at midspan and has the self-weight coefficients (0, 0, -1). Closed-form values for an Euler-Bernoulli beam (as `POU_D_E` in the existing `.comm` files), with g = 9.81 m/s² and EI = 2.025e7 N·m²:
+
+  | | Point load | Self-weight (w = 2,207.25 N/m) | `Dead` |
+  |---|---:|---:|---:|
+  | Vertical reaction at each end | 10,000 N | 4,414.5 N | 14,414.5 N |
+  | End moment (hogging) | 10,000 N·m | 2,943.0 N·m | 12,943.0 N·m |
+  | Midspan moment (sagging) | 10,000 N·m | 1,471.5 N·m | 11,471.5 N·m |
+  | Midspan deflection | 0.3292 mm | 0.0727 mm | 0.4019 mm |
+
+  Reactions P/2 and wL/2; end moments PL/8 and wL²/12; midspan moments PL/8 and wL²/24; deflections PL³/192EI and wL⁴/384EI. Shear deformation (κ = 5/6) would add 0.0260 mm at midspan, which matters only for a Timoshenko element.
+- **ifc2ca.** It reads a point load only on a point connection, so it does not analyse `beam_01` yet: it stops at the point action on the member at midspan. With that action taken out, `Dead` gives the self-weight column: 4,414.5 N and 2,943.0 N·m at each end and 0.0727 mm at midspan.
 
 #### `building_01`
 A frame of 28 concrete and 4 steel members with 9 concrete and 4 masonry surface members (ETABS 17.0.1). The `Masonry` material's moduli were 1000 times and its density 100 times too large as exported, and are corrected to the declared units ([#3](https://github.com/IfcOpenShell/analysis-models/issues/3)).
