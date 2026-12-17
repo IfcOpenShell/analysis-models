@@ -68,6 +68,7 @@ The file's modulus and shear modulus units were a derived unit of the psi alone,
 - **Supports.** The 23 point supports at the corners of ground-floor walls are replaced by 13 line supports along the wall feet, fixed in translation and in rotation about the connection's x axis. The 28 point supports under columns are kept.
 - **Secondary beams.** 130 secondary-beam ends were hinged to a point connection that joined one or two surface members (93) or nothing else (37). Each is now joined rigidly to its beam and to the girder it lands on. The 141 other beam ends hinged in `building_02` are rigid too. Each of these 271 beams was hinged at its start only and is joined along its length to the slab above it, so it is now rigid at both ends. Their hinges change no displacement by more than 1e-5 mm.
 - **Loads.** The members, actions, load cases, load groups and combinations are those of `building_02`: `Dead` 66.97 MN, `Live` 30.02 MN and `Extra_dead` 60.29 MN.
+- **Eccentricities.** Its 117 point eccentricities are in IFC's reading, where `building_02` keeps those of the export ([#10](https://github.com/IfcOpenShell/analysis-models/pull/10)).
 
 The file validates with IfcOpenShell's validator, express rules included. ifc2ca as in IfcOpenShell v0.9.0 (03c13f098), SALOME 9.13.0 and Code_Aster 17.4.22 solve it at a mesh size of 1,500 mm. In each load case the reactions balance the applied load to 4.9e-9 of it in force and 2.1e-8 in moment. The largest displacements are 15.83 mm under `Dead`, 25.16 mm under `Live` and 15.69 mm under `Extra_dead`.
 
@@ -96,10 +97,13 @@ A single concrete beam on two point supports, with one point load (ETABS 2015).
 #### `building_01`
 A frame of 28 concrete and 4 steel members with 9 concrete and 4 masonry surface members (ETABS 17.0.1). The `Masonry` material's moduli were 1000 times and its density 100 times too large as exported, and are corrected to the declared units ([#3](https://github.com/IfcOpenShell/analysis-models/issues/3)).
 
+Its 48 point eccentricities are kept as ETABS writes them, which is not IFC's reading. `PointOnRelatingElement` is measured from the member's start joint, so a 7,550 mm beam between joints 8,000 mm apart gives 8,000 at its far end, where IFC gives the member's end, 7,550. `EccentricityInX/Y/Z` run from the member's end to the joint, where IFC runs them from the connection to the member ([#10](https://github.com/IfcOpenShell/analysis-models/pull/10)).
+
 #### `building_02`
 A concrete building of 640 curve and 664 surface members (ETABS 17.0.1; materials C25, C30 and C40). As exported, its 480 line and 463 surface actions had no predefined type and are now `CONST`; 57 more point connections, which held nothing and joined no member, are removed; and the combination `DL+LL-EQY+0.3EQX` was named `DL+LL-EQY+3EQX` ([#5](https://github.com/IfcOpenShell/analysis-models/pull/5)).
 
 - **Supports.** All 51 supports are point connections: 49 fixed and 2 pinned. 28 are under columns. 23 are at the corners of ground-floor walls, 21 of them on a single wall. There are no line supports, so each wall foot is held only at its corners. The deflection near those points keeps growing as the mesh is refined: it does not converge.
+- **Eccentricities.** Its 117 point eccentricities are kept as ETABS writes them, read as in `building_01`. `building_02_connected` has them in IFC's reading.
 - **Connections that join nothing.** Of the 1,566 point connections, 230 hold nothing and join at most one member.
 - **Load cases.**
   - `Dead` has no loads: it is self-weight only, 66.97 MN at g = 9.81 m/s².
